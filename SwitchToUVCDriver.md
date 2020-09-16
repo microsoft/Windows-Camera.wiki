@@ -4,7 +4,7 @@
 Most of the available USB webcams are UVC compatible cameras. This means that they will work with the UVC driver that is included in Windows (Inbox UVC driver).
 One can try to switch to the Inbox UVC driver if facing any issues with their webcam and it is not already using the Inbox UVC driver. Please follow the steps below to do this, **admin rights are required**.
 
-**Note:** Using the Inbox UVC driver might reduce some of functionalities of the cameras, e.g., Windows Hello face recognition may not work after that if it was supported by the camera manufacturer's driver.
+**Note:** Using the Inbox UVC driver might reduce some of functionalities of the cameras. E.g., Windows Hello face recognition may no longer work if it was supported by the original camera manufacturer's driver.
 
 1. Open *Device Manager* 
    1. Press and hold the *Windows key* then press the *R* key to open "Run" window
