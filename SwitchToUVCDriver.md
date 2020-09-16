@@ -18,7 +18,7 @@ If your webcam is not working correctly, swapping to the Inbox UVC driver may re
 [[/images/SwitchToUVCDriver/LetMePick.png|alt=Update Drivers - Let me pick from a list of available drivers on my computer]]
 1. Click *Let me pick from a list of available drivers on my computer*
 [[/images/SwitchToUVCDriver/SelectUVC.png|alt=Update Drivers - Select the device driver you want to install for this hardware.]]
-1. Click the *USB Video Device* to active the selection and then click *Next* button to complete the driver update.
+1. Click the *USB Video Device* to select it and then click *Next* button to complete the driver update.
 [[/images/SwitchToUVCDriver/Done.png|alt=Update Drivers - Windows has successfully updated your drivers]]
 1. Click *Close* button to acknowledge and go back to *Device Manager*. The webcam will now appear under *Cameras* category in the Device Manager list.
 [[/images/SwitchToUVCDriver/Cameras.png|alt=Device Manager - Cameras]]
