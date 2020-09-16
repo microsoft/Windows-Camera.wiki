@@ -9,17 +9,17 @@ One can try to switch to the Inbox UVC driver if facing any issues with their we
 1. Open *Device Manager* 
    1. Press and hold the *Windows key* then press the *R* key to open "Run" window
    1. Type *devmgmt.msc* and click *OK*
-1. Find the webcam from the list of devices shown in the Device Manager. It should appear either under *Cameras* or *Imaging devices* 
-[[/images/SwitchToUVCDriver/ImagingDevices.png|alt=Device Manager - Imaging Devices]]
+1. Find the webcam from the list of devices shown in the Device Manager. It should appear either under *Cameras* or *Imaging devices
+   1. [[/images/SwitchToUVCDriver/ImagingDevices.png|alt=Device Manager - Imaging Devices]]
 1. Right click the webcam device with your mouse and select *Update Driver*. This will open a new window looking similar as image below.
-![Update Drivers - How do you want to search for drivers](/images/SwitchToUVCDriver/UpdateDriver.png)
+[[/images/SwitchToUVCDriver/UpdateDriver.png|alt=Update Drivers - How do you want to search for drivers]]
 1. Click *Browse my computer for driver software* to advance to the next dialog, see the image below.
-![Update Drivers - Let me pick from a list of available drivers on my computer](/images/SwitchToUVCDriver/LetMePick.png)
+[[/images/SwitchToUVCDriver/LetMePick.png|alt=Update Drivers - Let me pick from a list of available drivers on my computer]]
 1. Click *Let me pick from a list of available drivers on my computer* to advance to the selection dialog shown below.
-![Update Drivers - Select the device driver you want to install for this hardware.](/images/SwitchToUVCDriver/SelectUVC.png)
+[[/images/SwitchToUVCDriver/SelectUVC.png|alt=Update Drivers - Select the device driver you want to install for this hardware.]]
 1. Click the *USB Video Device* to active the selection and then click *Next* button to complete the driver update.
-![Update Drivers - Windows has successfully updated your drivers](/images/SwitchToUVCDriver/Done.png)
+[[/images/SwitchToUVCDriver/Done.png|alt=Update Drivers - Windows has successfully updated your drivers]]
 1. Click *Close* button to acknowledge and go back to *Device Manager*. The webcam will now appear under *Cameras* category in the Device Manager list.
-![Device Manager - Cameras](/images/SwitchToUVCDriver/Cameras.png)
+[[/images/SwitchToUVCDriver/Cameras.png|alt=Device Manager - Cameras]]
 
 
