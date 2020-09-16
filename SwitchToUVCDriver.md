@@ -9,7 +9,7 @@ One can try to switch to the Inbox UVC driver if facing any issues with their we
 1. Open *Device Manager* 
    1. Press and hold the *Windows key* then press the *R* key to open "Run" window
    1. Type *devmgmt.msc* and click *OK*
-1. Find the webcam from the list of devices shown in the Device Manager. It should appear either under *Cameras* or *Imaging devices
+1. Find the webcam from the list of devices shown in the Device Manager. It should appear either under *Cameras* or *Imaging devices*
    1. [[/images/SwitchToUVCDriver/ImagingDevices.png|alt=Device Manager - Imaging Devices]]
 1. Right click the webcam device with your mouse and select *Update Driver*. This will open a new window looking similar as image below.
 [[/images/SwitchToUVCDriver/UpdateDriver.png|alt=Update Drivers - How do you want to search for drivers]]
