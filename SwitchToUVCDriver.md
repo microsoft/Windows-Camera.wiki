@@ -1,4 +1,4 @@
-# How to change your USB camera to use Microsoft's in-box UVC driver on Windows 10
+# How to configure your USB camera to use Microsoft's in-box UVC driver on Windows 10
 [[back to main wiki page](Home)]
 
 Most available USB webcams are UVC (standard USB Video Class) compatible cameras. They will work with the UVC driver that is included in Windows (the in-box UVC driver).
