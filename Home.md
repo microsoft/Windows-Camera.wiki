@@ -42,7 +42,10 @@ One can create a serial queue in CAsyncPin to prevent out of order execution, an
 	 
 MFAllocateSerialWorkQueue(MFASYNC_CALLBACK_QUEUE_MULTITHREADED, &m_dwWorkQueueId); and then 
 DMFTCHECKHR_GOTO(MFPutWorkItem(m_dwWorkQueueId, static_cast<IMFAsyncCallback*>(m_asyncCallback.Get()), pSample), done); should serialize the samples.
-	 
 
+### How can RGB camera DMFT realize that a Hello session is going on? How can RGB camera realize that a secure Hello is going on?
+
+For some camera subsystems, the RGB camera may be used in Hello scenarios which means the IR camera may be put in secure mode, aka enhanced sign-in security (for Secure BIOS enabled systems).  In such situation, shared resources between RGB and IR cameras may need to be disabled for the RGB stream to avoid attempting to access those resources in non-secure manner, as the ISP is fully in secure mode and can't work on clear RGB and secure IR concurrently.  Starting with SV2, the camera pipeline sets Hello profile on RGB camera, in addition to the IR camera before streaming starts to alert the RGB camera driver. If the system is secure enabled, then all Hello sessions on the system are in secure mode.
+	
 ## Miscellaneous topics
 * [ How to update / change USB camera to use Microsoft's UVC driver](SwitchToUVCDriver)
