@@ -15,5 +15,16 @@ Within that object is a collection if IMFSensorDevice objects (for a physical ca
 
 **NOTE:**  This only works for cameras under the KSCATEGORY_VIDEO_CAMERA (or KSCATEGORY_SENSOR_CAMERA).  It will NOT work for legacy cameras that only register under the KSCATEGOR_VIDEO|KSCATEGORY_CAPTURE (which includes all the old tuner/capture cards and legacy webcam with pre-Windows 8 custom camera drivers).  Those types of cameras do not have sensor group.
 
+### Can sharing mode be used for capture streams (record pin)?
+Short answer is that preview pin can be most reliably used, while support for record pin is rather spotty.
+	
+If the camera in question exposes the standard MIPI 3 pins (preview, record, and photo), by default preview pin is the only one exposed to sharing mode apps.
+
+If the camera in question is a typical USB camera, which only exposes a single record pin (all USB video pins are exposed as record pins), then that pin is exposed to sharing mode apps.
+
+If the camera in question is a camera that exposes multiple record pins (some USB cameras do this), then the first pin to support RGB frames (not RGB32, but any non-IR/depth subtypes), is exposed to sharing mode apps.
+
+The behavior of this logic can be overridden by the driver, if the driver explicitly declares that record pins can be shared in addition to the preview pin (in the case of MIPI).  But virtually no MIPI cameras do this today.
+
 ## Miscellaneous topics
 * [ How to update / change USB camera to use Microsoft's UVC driver](SwitchToUVCDriver)
