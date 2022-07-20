@@ -1,4 +1,4 @@
-# Welcome to the Windows-Camera wiki!
+# Welcome to the Windows Camera wiki!
 
 ## Sharing applications
 ### Can Win32 applications use sharing mode, or is it only for UWPs?
