@@ -26,5 +26,23 @@ If the camera in question is a camera that exposes multiple record pins (some US
 
 The behavior of this logic can be overridden by the driver, if the driver explicitly declares that record pins can be shared in addition to the preview pin (in the case of MIPI).  But virtually no MIPI cameras do this today.
 
+## Device MFT (DMFT)
+### Can a Device MFT just expose YUY2 media type?
+It is technically it is allowed. However, note that NV12 is the preferred mediatype in Windows camera stack, and should be used to avoid format conversions and unnecessary copying.  If the DMFT is exposing only YUY2, then it should not claim to be DX aware, as YUY2 is supported only in system buffers and is unsupported in DirectX path. 
+
+### Where should DMFT do its processing? ProcessInput or ProcessOutput?
+Neither. You should not be doing the processing in ProcessInput or processOutput . If you are using the CAsyncPin in the DMFT sample code, you should do the processing in 
+HRESULT CAsyncInPin::Invoke( _In_ IMFAsyncResult* pResult ).
+	 
+ProcessInput and ProcessOutput serializes media source operations as they are protected under a single filter lock. So we shouldn’t do any CPU / GPU intensive task within those interface functions. ProcessInput should ideally just take the input sample, spawn a thread for any operations to take place in(which AsyncPin does) and ProcessOutput should ideally just do the activity of handing the processed samples back to the pipeline.
+	
+The DMFT should be using the workqueue that is given to DMFT, and set deadlines to workitems being put in there. Those hints are used by OS to change CPU clock frequency, wake up cores, increase priority for work items etc. 
+	
+One can create a serial queue in CAsyncPin to prevent out of order execution, and serialize processing. 
+	 
+MFAllocateSerialWorkQueue(MFASYNC_CALLBACK_QUEUE_MULTITHREADED, &m_dwWorkQueueId); and then 
+DMFTCHECKHR_GOTO(MFPutWorkItem(m_dwWorkQueueId, static_cast<IMFAsyncCallback*>(m_asyncCallback.Get()), pSample), done); should serialize the samples.
+	 
+
 ## Miscellaneous topics
 * [ How to update / change USB camera to use Microsoft's UVC driver](SwitchToUVCDriver)
