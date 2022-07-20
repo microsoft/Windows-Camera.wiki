@@ -59,5 +59,9 @@ For some camera subsystems, the RGB camera may be used in Hello scenarios which 
 ### Can virtual cameras be chained so that effects can be aggregated from two or more implementers?
 For chaining effects, DMFT is the supported approach. Chaining virtual cameras is not supported. However, if one effect implementation is a traditional custom media source, then a virtual camera (having its own effects) could instantiate the custom media source, thus chaining the two.
 
+### What is the difference between CustomMediaSource vs. VirtualCamera, which one to use?
+Virtual camera is a refresh of CustomMediaSource, that makes it easier for ISV to develop camera on windows without the need to ship a driver package.
+For any new development targeting Windows 11+ (build 22000 on), the recommended solution is Virtual Camera.
+
 ## Miscellaneous topics
 * [ How to update / change USB camera to use Microsoft's UVC driver](SwitchToUVCDriver)
